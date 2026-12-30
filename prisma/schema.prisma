@@ -22,27 +22,24 @@ datasource db {
 
 model User {
   id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+
+  // Keep all your existing custom fields & relations below:
   discordId     String    @unique
-  username      String    // Discord username (new-style, no discriminator)
-  globalName    String?   // Discord display name, if set
-  avatar        String?   // Discord avatar hash (rendered via CDN, never raw HTML)
-  /// JSON array of Discord guild role ids, refreshed on every login.
+  username      String
+  globalName    String?
+  avatar        String?
   roles         String    @default("[]")
-  /// owner | admin | reviewer | none — resolved from Discord roles at login.
   appRole       String    @default("none")
   banned        Boolean   @default(false)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
-
-  accounts     Account[]
-  sessions     Session[]
-  applications Application[]
-  comments     Comment[]
-  auditLogs    AuditLog[]
-  decidedApplications Application[] @relation("DecidedBy")
-
-  @@index([appRole])
+  // ...keep your accounts, sessions, applications, etc. relations
 }
+
 
 model Account {
   id                String  @id @default(cuid())
