@@ -27,3 +27,4 @@ npm-debug.log*
 # playwright artifacts
 .playwright-cli/
 test-results/
+.neon
