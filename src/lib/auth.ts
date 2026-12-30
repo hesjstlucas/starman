@@ -17,9 +17,23 @@ import type { SessionUser } from "./permissions";
 // discord.com requests the guilds.members scope to read a member's roles.
 const GUILDS_MEMBERS_SCOPE = "identify email guilds guilds.members.read";
 
+const baseAdapter = PrismaAdapter(db);
+
 export const authOptions: NextAuthOptions = {
-  adapter: PrismaAdapter(db) as Adapter,
-        providers: [
+  adapter: {
+    ...baseAdapter,
+    createUser(data: any) {
+      return db.user.create({
+        data: {
+          discordId: data.discordId,
+          username: data.username,
+          globalName: data.globalName ?? null,
+          avatar: data.avatar ?? null,
+        },
+      });
+    },
+  } as Adapter,
+  providers: [
     Discord({
       clientId: process.env.DISCORD_CLIENT_ID!,
       clientSecret: process.env.DISCORD_CLIENT_SECRET!,
@@ -30,8 +44,18 @@ export const authOptions: NextAuthOptions = {
       },
       token: ["https://discord.com", "/api/oauth2/token"].join(""),
       userinfo: ["https://discord.com", "/api/users/@me"].join(""),
+      profile(profile) {
+        return {
+          id: profile.id,
+          discordId: profile.id,
+          username: profile.username,
+          globalName: profile.global_name ?? null,
+          avatar: profile.avatar ?? null,
+        };
+      },
     }),
   ],
+
 
 
 
