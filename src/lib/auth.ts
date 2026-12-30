@@ -23,15 +23,11 @@ export const authOptions: NextAuthOptions = {
     Discord({
       clientId: process.env.DISCORD_CLIENT_ID!,
       clientSecret: process.env.DISCORD_CLIENT_SECRET!,
-      issuer: "https://discord.com",
-      authorization: {
-        url: "https://discord.com",
-        params: { scope: GUILDS_MEMBERS_SCOPE },
-      },
-      token: "https://discord.com",
-      userinfo: "https://discord.com",
+      authorization:
+        "https://discord.com",
     }),
   ],
+
 
 
   session: { strategy: "database" },
