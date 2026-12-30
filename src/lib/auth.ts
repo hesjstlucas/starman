@@ -19,17 +19,20 @@ const GUILDS_MEMBERS_SCOPE = "identify email guilds guilds.members.read";
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(db) as Adapter,
-      providers: [
+        providers: [
     Discord({
       clientId: process.env.DISCORD_CLIENT_ID!,
       clientSecret: process.env.DISCORD_CLIENT_SECRET!,
-      authorization: [
-        "https://discord.com",
-        "/oauth2/authorize?scope=",
-        encodeURIComponent(GUILDS_MEMBERS_SCOPE),
-      ].join(""),
+      issuer: "https://discord.com",
+      authorization: {
+        url: ["https://discord.com", "/oauth2/authorize"].join(""),
+        params: { scope: GUILDS_MEMBERS_SCOPE },
+      },
+      token: ["https://discord.com", "/api/oauth2/token"].join(""),
+      userinfo: ["https://discord.com", "/api/users/@me"].join(""),
     }),
   ],
+
 
 
 
