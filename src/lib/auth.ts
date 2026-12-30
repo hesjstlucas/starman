@@ -19,7 +19,7 @@ const GUILDS_MEMBERS_SCOPE = "identify email guilds guilds.members.read";
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(db) as Adapter,
-    providers: [
+      providers: [
     Discord({
       clientId: process.env.DISCORD_CLIENT_ID!,
       clientSecret: process.env.DISCORD_CLIENT_SECRET!,
@@ -32,6 +32,7 @@ export const authOptions: NextAuthOptions = {
       userinfo: "https://discord.com",
     }),
   ],
+
   session: { strategy: "database" },
   callbacks: {
     async session({ session, user }) {
